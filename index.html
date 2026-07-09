@@ -15,12 +15,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start; /* เปลี่ยนให้รองรับการเลื่อนหน้าจอลงมาดูเนื้อเพลง */
       min-height: 100vh;
       margin: 0;
-      font-family: 'Sarabun', Arial, sans-serif; /* เปลี่ยนฟอนต์ให้ดูดีขึ้น */
+      padding: 40px 20px;
+      box-sizing: border-box;
+      font-family: 'Sarabun', Arial, sans-serif;
       background-color: var(--primary-color);
-      overflow: hidden; /* เพื่อให้ลูกเล่นลอยๆ ไม่ล้น */
     }
 
     /* กล่องข้อมูลหลัก */
@@ -30,29 +31,29 @@
       padding: 40px;
       border-radius: 20px;
       box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-      z-index: 2; /* ให้อยู่เหนือลวดลายลอยๆ */
+      z-index: 2;
+      width: 100%;
+      max-width: 650px; /* กำหนดความกว้างสูงสุดให้พอดี */
+      text-align: center;
+      margin-bottom: 30px;
     }
 
     /* กล่องรวมรูป */
     .image-container {
       display: flex;
       justify-content: center;
-      gap: 30px; /* เพิ่มระยะห่าง */
-      margin-bottom: 30px;
+      gap: 20px;
+      margin-bottom: 25px;
+      flex-wrap: wrap; /* รองรับหน้าจอเล็กลง */
     }
 
     /* จัดแต่งรูปทั้งคู่ */
     .profile-card img {
-      width: 250px;
-      height: 250px;
+      width: 220px;
+      height: 220px;
       object-fit: cover;
       border-radius: 15px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    }
-
-    /* กล่องข้อมูลนักศึกษา */
-    .info {
-      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
     }
 
     /* จัดแต่งชื่อ */
@@ -60,54 +61,92 @@
       font-size: 2rem;
       font-weight: bold;
       color: var(--secondary-color);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     /* จัดแต่งรหัส */
     .id-text {
       font-size: 1.2rem;
       color: #666;
+      margin-bottom: 15px;
     }
 
-    /* พวงมาลัยล้อมรอบกล่อง */
+    /* --------------------------------------
+       ส่วนที่เพิ่ม: กล่องเครื่องเล่นเพลง & เนื้อเพลง
+       -------------------------------------- */
+    .music-container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 650px;
+      box-sizing: border-box;
+      z-index: 2;
+    }
+
+    .music-header {
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .song-title {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #111;
+      margin: 0;
+    }
+
+    .song-artist {
+      font-size: 1rem;
+      color: #888;
+      margin: 5px 0 0 0;
+    }
+
+    /* กล่องเนื้อเพลงแบบเลื่อน Scroll ได้ */
+    .lyrics-box {
+      max-height: 300px;
+      overflow-y: auto;
+      text-align: center;
+      line-height: 1.8;
+      color: #444;
+      font-size: 1.05rem;
+      padding-right: 10px;
+      white-space: pre-line; /* รักษารูปแบบการเว้นบรรทัด */
+    }
+
+    /* แต่งสไตล์ปุ่มเลื่อน (Scrollbar) ให้มินิมอล */
+    .lyrics-box::-webkit-scrollbar {
+      width: 6px;
+    }
+    .lyrics-box::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    .lyrics-box::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 10px;
+    }
+    .lyrics-box::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+
+    /* พวงมาลัยล้อมรอบกล่องบน */
     .wreath-frame {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: calc(100% + 100px); /* ให้ใหญ่กว่ากล่อง */
+      width: calc(100% + 100px);
       height: calc(100% + 100px);
-      z-index: 1; /* ให้อยู่หลังกล่อง */
-      opacity: 0.3; /* ทำให้จาง */
+      z-index: 1;
+      opacity: 0.2;
       background: repeating-conic-gradient(from 0deg at 50% 50%, var(--wreath-color) 0deg, white 10deg, var(--wreath-color) 20deg);
       border-radius: 50%;
       mask: radial-gradient(circle, transparent 65%, black 66%);
       -webkit-mask: radial-gradient(circle, transparent 65%, black 66%);
     }
-
-    /* ลูกเล่นหัวใจลอยๆ */
-    .floating-ornament {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
-      animation: float 5s infinite ease-in-out;
-      z-index: 1;
-    }
-
-    @keyframes float {
-      0% { transform: translateY(0); }
-      50% { transform: translateY(-30px); }
-      100% { transform: translateY(0); }
-    }
-
-    /* สร้างลูกเล่นหลายๆ อัน */
-    .ornament-1 { top: 10%; left: 10%; animation-delay: 0s; }
-    .ornament-2 { top: 20%; right: 10%; animation-delay: 1s; }
-    .ornament-3 { bottom: 10%; left: 20%; animation-delay: 2s; }
-    .ornament-4 { bottom: 20%; right: 20%; animation-delay: 3s; }
-
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,14 +154,9 @@
 </head>
 <body>
 
-  <div class="floating-ornament ornament-1"></div>
-  <div class="floating-ornament ornament-2"></div>
-  <div class="floating-ornament ornament-3"></div>
-  <div class="floating-ornament ornament-4"></div>
-
-  <div class="wreath-frame"></div>
-
+  <!-- กล่องข้อมูลหลัก -->
   <div class="profile-card">
+    <div class="wreath-frame"></div>
     <div class="image-container">
       <img src="sss.jpg" alt="รูปนักศึกษา">
       <img src="cat.png" alt="รูปแมว">
@@ -131,6 +165,65 @@
     <div class="info">
       <div class="name-text">กวิน บริบูรณ์นคม</div>
       <div class="id-text">68219010042</div>
+    </div>
+  </div>
+
+  <!-- กล่องเนื้อเพลง -->
+  <div class="music-container">
+    <div class="music-header">
+      <h2 class="song-title">See You Again</h2>
+      <p class="song-artist">🎵 Featuring Wiz Khalifa & Charlie Puth</p>
+    </div>
+    
+    <div class="lyrics-box">
+      It's been a long day without you, my friend
+      And I'll tell you all about it when I see you again
+      We've come a long way from where we began
+      Oh, I'll tell you all about it when I see you again
+      When I see you again
+
+      Damn, who knew?
+      All the planes we flew, good things we've been through
+      That I'll be standing right here talking to you
+      'Bout another path, I know we loved to hit the road and laugh
+      But something told me that it wouldn't last
+      Had to switch up, look at things from a bigger perspective
+      Once you were track, love the love was brotherly
+      And the bond will never be broken, the love will never get lost
+
+      And next in line will be the whole team
+      And it's a vibe, man, it's a vibe
+      Everything I went through, you were standing there by my side
+      And now you gonna be with me for the last ride
+
+      It's been a long day without you, my friend
+      And I'll tell you all about it when I see you again
+      We've come a long way from where we began
+      Oh, I'll tell you all about it when I see you again
+      When I see you again
+
+      First, you both go out your way and the vibe is feeling strong
+      And what's small turn to a friendship, a friendship turn to a bond
+      And that bond will never be broken, the love will never get lost
+      And when brotherhood come first, then the line will never be crossed
+      Established it on our own when that line had to be drawn
+      And that line is what we reach, so remember me when I'm gone
+
+      How could we not talk about family when family's all that we got?
+      Everything I went through, you were standing there by my side
+      And now you gonna be with me for the last ride
+
+      So let the light guide your way, yeah
+      Hold every memory as you go
+      And every road you take, will always lead to home, home
+
+      It's been a long day without you, my friend
+      And I'll tell you all about it when I see you again
+      We've come a long way from where we began
+      Oh, I'll tell you all about it when I see you again
+      When I see you again
+      When I see you again
+      When I see you again
     </div>
   </div>
 
