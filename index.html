@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ข้อมูลนักศึกษา | กวิน บริบูรณ์นคม</title>
+  <style>
+    :root {
+      --primary-color: #f7e0bc; /* สีครีมอ่อน */
+      --secondary-color: #3f51b5; /* สีน้ำเงินสว่าง */
+      --text-color: #333;
+      --wreath-color: #a8d8ea; /* สีฟ้าอ่อน */
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Sarabun', Arial, sans-serif; /* เปลี่ยนฟอนต์ให้ดูดีขึ้น */
+      background-color: var(--primary-color);
+      overflow: hidden; /* เพื่อให้ลูกเล่นลอยๆ ไม่ล้น */
+    }
+
+    /* กล่องข้อมูลหลัก */
+    .profile-card {
+      position: relative;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      z-index: 2; /* ให้อยู่เหนือลวดลายลอยๆ */
+    }
+
+    /* กล่องรวมรูป */
+    .image-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px; /* เพิ่มระยะห่าง */
+      margin-bottom: 30px;
+    }
+
+    /* จัดแต่งรูปทั้งคู่ */
+    .profile-card img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* กล่องข้อมูลนักศึกษา */
+    .info {
+      text-align: center;
+    }
+
+    /* จัดแต่งชื่อ */
+    .name-text {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      margin-bottom: 10px;
+    }
+
+    /* จัดแต่งรหัส */
+    .id-text {
+      font-size: 1.2rem;
+      color: #666;
+    }
+
+    /* พวงมาลัยล้อมรอบกล่อง */
+    .wreath-frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% + 100px); /* ให้ใหญ่กว่ากล่อง */
+      height: calc(100% + 100px);
+      z-index: 1; /* ให้อยู่หลังกล่อง */
+      opacity: 0.3; /* ทำให้จาง */
+      background: repeating-conic-gradient(from 0deg at 50% 50%, var(--wreath-color) 0deg, white 10deg, var(--wreath-color) 20deg);
+      border-radius: 50%;
+      mask: radial-gradient(circle, transparent 65%, black 66%);
+      -webkit-mask: radial-gradient(circle, transparent 65%, black 66%);
+    }
+
+    /* ลูกเล่นหัวใจลอยๆ */
+    .floating-ornament {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
+      animation: float 5s infinite ease-in-out;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* สร้างลูกเล่นหลายๆ อัน */
+    .ornament-1 { top: 10%; left: 10%; animation-delay: 0s; }
+    .ornament-2 { top: 20%; right: 10%; animation-delay: 1s; }
+    .ornament-3 { bottom: 10%; left: 20%; animation-delay: 2s; }
+    .ornament-4 { bottom: 20%; right: 20%; animation-delay: 3s; }
+
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="floating-ornament ornament-1"></div>
+  <div class="floating-ornament ornament-2"></div>
+  <div class="floating-ornament ornament-3"></div>
+  <div class="floating-ornament ornament-4"></div>
+
+  <div class="wreath-frame"></div>
+
+  <div class="profile-card">
+    <div class="image-container">
+      <img src="sss.jpg" alt="รูปนักศึกษา">
+      <img src="cat.png" alt="รูปแมว">
+    </div>
+    
+    <div class="info">
+      <div class="name-text">กวิน บริบูรณ์นคม</div>
+      <div class="id-text">68219010042</div>
+    </div>
+  </div>
+
+</body>
+</html>
